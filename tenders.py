@@ -17,7 +17,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 # ==========================================
 # بيانات بوت تليجرام الخاص بك
 BOT_TOKEN = "9226211428:AAEjU9CbdH8q2TQcYvi84YuVqW8LaKx_35w"
-CHAT_ID = "8256365721"
+CHAT_ID = "-1005666872879"
 # ==========================================
 
 TG_BASE = "https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage"
