@@ -147,14 +147,16 @@ def send_telegram(message):
     print("خطأ في الإرسال:", e)
 
 chrome_options = Options()
-bot_profile = os.path.join(BASE_DIR, "BotProfile_New")
-chrome_options.add_argument(f"--user-data-dir={bot_profile}")
+chrome_options.add_argument("--headless=new")
 chrome_options.add_argument("--no-sandbox")
 chrome_options.add_argument("--disable-dev-shm-usage")
+chrome_options.add_argument("--disable-gpu")
+chrome_options.add_argument("--window-size=1920,1080")
 
 driver = webdriver.Chrome(
     service=Service(ChromeDriverManager().install()), options=chrome_options
 )
+
 
 try:
   # إشعار بداية الفحص
