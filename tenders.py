@@ -91,12 +91,17 @@ def go_next_page(driver):
     return False
 
 def run_scraper():
-    opts = Options()
+       opts = Options()
     opts.add_argument("--headless=new")
     opts.add_argument("--no-sandbox")
     opts.add_argument("--disable-dev-shm-usage")
+    opts.add_argument("--disable-gpu")
+    opts.add_argument("--blink-settings=imagesEnabled=false")
     opts.add_argument("--window-size=1920,1080")
     driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=opts)
+    driver.set_page_load_timeout(300)
+    driver.command_executor.set_timeout(300)
+
     try:
         now = datetime.now()
         today, t_lbl = now.strftime("%Y-%m-%d"), ("صباحاً" if now.hour < 12 else "مساءً")
