@@ -1,37 +1,36 @@
-name: Run Tenders Bot
-
+name: Tenders Bot V2
 on:
   schedule:
-    - cron: '0 7,19 * * *'
+    # 07:00 UTC = 9:00 صباحاً بتوقيت مصر
+    - cron: '0 7 * * *'
+    # 19:00 UTC = 9:00 مساءً بتوقيت مصر
+    - cron: '0 19 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: tenders-bot-run
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  run-bot:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install Chrome
-        uses: browser-actions/setup-chrome@v1
-
       - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run bot
-        run: python tenders.py
-
-      - name: Save seen tenders history
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add seen_tenders.json || true
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update tenders log" && git push)
+          pip install selenium requests webdriver-manager
+      - name: Run Tenders Scraper
+        run: python tenders.py
+      - name: Save History DB
+        run: |
+          git config user.name "TendersBot"
+          git config user.email "bot@github.com"
+          git add tenders_history.json || true
+          git commit -m "Update tenders history" || exit 0
+          git push
