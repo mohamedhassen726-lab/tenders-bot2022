@@ -42,11 +42,10 @@ def run_bot():
     opts.add_argument("--window-size=1280,800")
     opts.binary_location = "/data/data/com.termux/files/usr/bin/chromium-browser"
 
-    driver = webdriver.Chrome(
-        service=Service(executable_path="/data/data/com.termux/files/usr/bin/chromedriver"),
-        options=opts
-    )
-    driver.set_page_load_timeout(1800)
+    service = Service(executable_path="/data/data/com.termux/files/usr/bin/chromedriver")
+    driver = webdriver.Chrome(service=service, options=opts)
+    driver.set_page_load_timeout(3600)
+    driver.command_executor.set_timeout(3600)
 
     try:
         now = datetime.now()
@@ -60,11 +59,11 @@ def run_bot():
         time.sleep(10)
 
         try:
-            btn = WebDriverWait(driver, 30).until(
+            btn = WebDriverWait(driver, 45).until(
                 EC.element_to_be_clickable((By.XPATH, "//button[contains(text(), 'بحث')]"))
             )
             driver.execute_script("arguments[0].click();", btn)
-            time.sleep(8)
+            time.sleep(10)
         except Exception:
             pass
 
