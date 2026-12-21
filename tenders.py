@@ -11,8 +11,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-BOT_TOKEN = "ضع_التوكن_الخاص_بك_هنا"
-CHAT_ID = "ضع_رقم_الشات_الخاص_بك_هنا"
+BOT_TOKEN = "9226211428:AAEjU9CbdH8q2TQcYvi84YuVqW8LaKx_35w"
+CHAT_ID = "@tenders_portal_eg_MH"
 PORTAL_URL = "https://etenders.gov.eg"
 DB_FILE = "seen_tenders.json"
 
